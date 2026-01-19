@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'css/blog_detail.css' %}">
 
 <div class="post-entry">
 
@@ -10,15 +11,40 @@
         <img class="picture" src="{{ post.image.url }}" alt="{{ post.title }}">
     {% endif %}
 
-    <h2>{{ post.title }}</h2>
+    <div class="content-container">
+        <h2>{{ post.title }}</h2>
 
-    <p><strong>Author:</strong> {{ post.author.first_name }} {{ post.author.last_name }}</p>
-    <p><strong>Date:</strong> {{ post.created_at|date:"F d, Y" }}</p>
+        <p><strong>Author:</strong> {{ post.author.first_name }} {{ post.author.last_name }}</p>
+        <p><strong>Date:</strong> {{ post.created_at|date:"F d, Y" }}</p>
 
-    <p>{{ post.content }}</p>
+        <div class="post-content-box">
+            {{ post.content|linebreaks }}
+        </div>
 
-    <a href="{% url 'blog_update' post.pk %}">+ Edit Blog</a>
-    <a href="{% url 'blog_delete' post.pk %}">- Delete Blog</a>
+        <form action="{% url 'toggle_like' post.id %}" method="post">
+            {% csrf_token %}
+
+            {% if user.is_authenticated %}
+                {% if liked %}
+                    <button disabled>❤️ Liked ({{ post.likes.count }})</button>
+                {% else %}
+                    <button type="submit">🤍 Like ({{ post.likes.count }})</button>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}">Login to like</a>
+            {% endif %}
+        </form>
+
+
+        <div class="detail-btn">
+            {% if post.author.user == request.user %}
+                <a class="edit-btn" href="{% url 'blog_update' post.pk %}">Edit</a>
+                <a class="delete-btn" href="{% url 'blog_delete' post.pk %}">Delete</a>
+            {% endif %}
+        </div>
+
+    </div>
+
 
 </div>
 

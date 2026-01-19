@@ -1,8 +1,11 @@
 {% extends 'app/base.html' %}
 {% load static %}
 {% block content  %}
-    <h1>New Post</h1>
+
+<link rel="stylesheet" href="{% static 'css/blog_update.css' %}">
+
 <form action="{% url 'blog_update' object.pk %}" method="post">
+    <h1>New Post</h1>
     {% csrf_token %}
     {{form.as_p}}
     <input type="submit" value="Update">

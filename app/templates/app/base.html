@@ -3,14 +3,67 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Tech Talk</title>
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>
-    {% include 'app/navbar.html' %}
-{% block content %}
-<!--page-->
-{% endblock content %}
+
+<nav class="navbar">
+    <h2 class="logo">
+        <a href="{% url 'home' %}">Tech Talk</a>
+    </h2>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+            <span class="username">Hello, {{ user.username }}</span>
+            <a class="logout-btn" href="{% url 'login' %}">Logout</a>
+        {% else %}
+            <a class="btn solid" href="{% url 'signup' %}">Sign up</a>
+            <a class="btn outline" href="{% url 'login' %}">Sign in</a>
+        {% endif %}
+    </div>
+</nav>
+
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+
+
+<!-- Footer -->
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-left">
+            <h3>Tech Talk</h3>
+            <p>Exploring Ideas, Empowering Minds.</p>
+        </div>
+
+        <div class="footer-right">
+            <h4>Information</h4>
+            <p><strong>Email:</strong> jaymarkbalano0406@gmail.com</p>
+            <p><strong>Phone:</strong> 09510541315</p>
+            <p><strong>Location:</strong> Bacoor City, Cavite</p>
+        </div>
+
+        <div class="footer-center">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a class="footer-links" href="{% url 'home' %}">Home</a></li>
+                <li><a class="footer-links" href="{% url 'blog' %}">Blog</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; {% now "Y" %} Tech Talk. All rights reserved.</p>
+    </div>
+</footer>
+
+
+
 <script src="{% static 'js/base.js' %}"></script>
 </body>
 </html>

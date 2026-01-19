@@ -1,10 +1,12 @@
 {% extends 'app/base.html' %}
 {% load static %}
 {% block content  %}
-    <h1>Edit Post</h1>
+
+<link rel="stylesheet" href="{% static 'css/blog_delete.css' %}">
+    <h1>Delete Post</h1>
 <form action="{% url 'blog_delete' object.pk %}" method="post">
     {% csrf_token %}
-  <p> Are you sure you want to delete" {{post.title}}"?</p>
+  <p> Are you sure you want to delete"{{post.title}}"?</p>
     <input type="submit" value="Confirm">
 </form>
 

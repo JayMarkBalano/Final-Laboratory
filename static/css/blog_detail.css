@@ -1,0 +1,111 @@
+/* blog_detail.css */
+
+/* General post container */
+.post-entry {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #333;
+    height: auto;
+}
+
+/* Blog image styling */
+.post-entry .picture {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease;
+}
+
+/* Slight zoom effect on hover */
+.post-entry .picture:hover {
+    transform: scale(1.03);
+}
+
+.content-container{
+    margin: 0 15px;
+}
+
+/* Blog title */
+.post-entry h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+    margin-top: -20px;
+}
+
+/* Author and date */
+.post-entry p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Blog content */
+.post-entry p:last-of-type {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #444;
+
+    /* Blog content - full text, stays within container */
+
+    word-wrap: break-word;      /* Break long words */
+    overflow-wrap: break-word;   /* Modern equivalent */
+    hyphens: auto;               /* Optional: hyphenation for long words */
+}
+
+/* Action links */
+.post-entry a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 18px;
+    margin-right: 10px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    color: #fff;
+}
+
+/* Edit blog button */
+.edit-btn{
+    background-color: #4CAF50; /* Green */
+}
+
+.edit-btn:hover {
+    background-color: #45a049;
+}
+
+.detail-btn{
+    display: flex;
+    justify-content: right;
+}
+
+/* Delete blog button */
+.delete-btn{
+    background-color: #f44336; /* Red */
+}
+
+.delete-btn:hover {
+    background-color: #da190b;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .post-entry {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .post-entry h2 {
+        font-size: 1.8rem;
+    }
+}

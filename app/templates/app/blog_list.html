@@ -3,33 +3,61 @@
 
 {% block content %}
 
-<a href="{% url 'blog_create' %}">+ New Blog Post</a>
+<!-- Main Title -->
+<h1 class="title">
+    Technology Blog<br> Exploring Ideas,<br> Empowering Minds
+</h1>
 
-{% for post in posts %}
-    <div class="post-container" >
-         <div class="post-entry">
+<!-- Create Button + Categories -->
+<div class="create-container">
+    <a class="create-blog" href="{% url 'blog_create' %}">
+        ✍️ What's on your mind?
+    </a>
 
-        {# Image if available #}
+    <div class="select-wrapper">
+        <select id="categories">
+            <option value="all">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.name }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<!-- Blog Posts Grid -->
+<div class="post-grid">
+    {% for post in posts %}
+    <div class="post-card" data-category="{{ post.category.name|default:'none' }}">
         {% if post.image %}
-            <img class="picture" src="{{ post.image.url }}" alt="{{ post.title }}">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
         {% endif %}
 
-        <h2>
-            <a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a>
-        </h2>
+        <div class="post-content">
+            <h3>
+                <a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a>
+            </h3>
 
-        <p><strong>Author:</strong> {{ post.author.first_name }} {{ post.author.last_name }}</p>
-        <p><strong>Date:</strong> {{ post.created_at|date:"F d, Y" }}</p>
+            <p class="meta">
+                {{ post.author.first_name }} {{ post.author.last_name }}
+                · {{ post.created_at|date:"M d, Y" }}
+            </p>
 
-        <p>{{ post.content|truncatechars:150 }}</p>
+            <p class="excerpt">
+                {{ post.content|truncatechars:120 }}
+            </p>
 
-        <a href="{% url 'blog_detail' post.pk %}">Read more →</a>
-
+            <a class="read-more" href="{% url 'blog_detail' post.pk %}">
+                Read more →
+            </a>
+        </div>
     </div>
-    </div>
+    {% empty %}
+        <p>No blog posts found.</p>
+    {% endfor %}
+</div>
 
-{% empty %}
-    <p>No blog posts found.</p>
-{% endfor %}
+{% block scripts %}
+<script src="{% static 'js/blog_list.js' %}"></script>
+{% endblock %}
 
-{% endblock content %}
+{% endblock %}
